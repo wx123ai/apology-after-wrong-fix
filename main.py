@@ -19,7 +19,7 @@ SENTENCE = (
 
 def main() -> int:
     # Gate: one line, 1-200 characters, not whitespace-only.
-    if not 1 <= len(SENTENCE) <= 200 or not SENTENCE.strip():
+    if not 1 <= len(SENTENCE) <= 200 or not SENTENCE.strip() or "\n" in SENTENCE:
         print("sentence must be 1-200 characters", file=sys.stderr)
         return 1
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
